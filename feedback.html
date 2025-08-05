@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedbacks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-100 to-blue-100 min-h-screen p-6">
+  <h1 class="text-3xl font-bold text-center mb-8 text-gray-800">All Feedback</h1>
+  <div id="feedbackList" class="max-w-2xl mx-auto space-y-4"></div>
+
+  <script>
+    // fetch fb from server
+    fetch('http://localhost:3000/feedback')
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('feedbackList');
+        if (data.length === 0) {
+          container.innerHTML = '<p class="text-center text-gray-500">No feedback submitted yet.</p>';
+        } else {
+          data.forEach(item => {
+            const box = document.createElement('div');
+            box.className = 'bg-white shadow-md rounded p-4';
+            box.innerHTML = `
+              <p class="text-gray-800 font-semibold">${item.user}</p>
+              <p class="text-gray-600 mt-1">${item.message}</p>
+            `;
+            container.appendChild(box);
+          });
+        }
+      })
+      .catch(err => {
+        document.getElementById('feedbackList').innerHTML = '<p class="text-red-600">Error loading feedback.</p>';
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "user": "Alice",
+    "message": "Great app!"
+  },
+  {
+    "id": 2,
+    "user": "Bob",
+    "message": "Needs more features."
+  },
+  {
+    "id": 3,
+    "user": "Daria",
+    "message": "Video Demo"
+  },
+  {
+    "id": 4,
+    "user": "Daria",
+    "message": "Cool app!"
+  },
+  {
+    "id": 5,
+    "user": "Bob",
+    "message": "Cool app!"
+  },
+  {
+    "id": 6,
+    "user": "Daria",
+    "message": "Nice app!"
+  },
+  {
+    "id": 7,
+    "user": "Daria",
+    "message": "DevTools test"
+  }
+]
